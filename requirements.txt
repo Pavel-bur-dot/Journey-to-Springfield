@@ -1,0 +1,9 @@
+# После успешной установки зафиксируйте точные версии: pip freeze | grep -iE "torch|numpy|pandas|scikit|matplotlib|yaml|pillow"
+torch>=2.0
+torchvision>=0.15
+numpy
+pandas
+scikit-learn
+matplotlib
+pyyaml
+pillow
