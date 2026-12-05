@@ -39,11 +39,7 @@ elif [ "$MODE" = "train" ]; then
     python -m src.train \
         --config "$CONFIG" \
         --data "$DATA_DIR"
-else
-    echo "Ошибка: неизвестный режим '$MODE'. Укажи 'tune' или 'train'."
-    exit 1
 fi
-
 # 3. Оценка победителя и генерация submission.csv
 echo ">>> ОЦЕНКА И ИНФЕРЕНС <<<"
 python -m src.evaluate --config "$CONFIG" --data "$DATA_DIR" --weights "$WEIGHTS"
@@ -52,11 +48,44 @@ python -m src.predict --config "$CONFIG" --data "$DATA_DIR" --weights "$WEIGHTS"
 ```
 
 ## Эксперименты
-Первый запуск с параметрами по умолчанию, получаем следующие результаты:
-![Кривые обучения](reports/figures/curves_start.png)
+### 1 Первый запуск с параметрами по умолчанию:
+```python
+# Конфиг с гиперпарамметрами
+name: e1_cnn_noaug
+seed: 42
 
+data:
+  val_size: 0.2        # доля данных на валидацию (стратифицированное разбиение)
+  img_size: 64         # все картинки приводятся к 96x96
+  augment: true        # аугментации (crop + flip + ColorJitter) только на train
 
+model:                 # параметры ConvClassifier
+  num_blocks: 4        # число блоков ConvBlock; каждый уменьшает картинку в 2 раза (stride=2)
+  base_channels: 64    # каналов в первом блоке
+  channel_multiplier: 2   # во сколько раз растёт число каналов с каждым блоком: 32 -> 64 -> 128 -> 256
+  head_sizes: [128]    # скрытые слои полносвязной головы
+  pool_size: 2         # AdaptiveAvgPool2d перед головой
+  stride: 2
+  batch_norm: true
+  dropout: 0.0         # Dropout2d внутри блоков
 
+train:
+  epochs: 16
+  batch_size: 128
+  optimizer: adam      # adam, adamw, sgd или nesterov
+  lr: 0.001
+  weight_decay: 0.0001
 
+output:
+  weights: models/final.pt
+  history: reports/history_final.json
+  curves: reports/figures/curves_final.png
+  ```
+Получаем следующие результаты:
+![Кривые обучения](figures/curves_start.png)
+
+лучшая эпоха 16: val micro-F1 0.8999, время обучения 8.2 мин
+
+### 2 
 ## Выводы
 ...

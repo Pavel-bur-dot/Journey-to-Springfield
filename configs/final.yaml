@@ -5,7 +5,7 @@ seed: 42
 data:
   val_size: 0.2        # доля данных на валидацию (стратифицированное разбиение)
   img_size: 64         # все картинки приводятся к 96x96
-  augment: true        # аугментации (crop + flip + ColorJitter) только на train
+  augment: false        # аугментации (crop + flip + ColorJitter) только на train
 
 model:                 # параметры ConvClassifier
   num_blocks: 4        # число блоков ConvBlock; каждый уменьшает картинку в 2 раза (stride=2)

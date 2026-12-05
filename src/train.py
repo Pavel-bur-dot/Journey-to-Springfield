@@ -145,7 +145,7 @@ def plot_curves(history, path):
     ax[0].plot(epochs, [h["train_loss"] for h in history], label="train")
     ax[0].plot(epochs, [h["val_loss"] for h in history], label="val")
     ax[0].set_title("Loss"); ax[0].set_xlabel("эпоха"); ax[0].legend()
-    ax[1].plot(epochs, [h["best_micro_f1"] for h in history], label="val")
+    ax[1].plot(epochs, [h["val_micro_f1"] for h in history], label="val")
     ax[1].set_title("val micro-F1"); ax[1].set_xlabel("эпоха"); ax[1].legend()
     Path(path).parent.mkdir(parents=True, exist_ok=True)
     fig.tight_layout()
