@@ -11,12 +11,14 @@ from src.data import (AugmentedSimpsonsDataset, SimpsonsDataset, channel_statist
                       load_config, load_images, make_augmentation, make_loader, split_data)
 from src.model import build_model
 from src.train import choose_device, fit_model, make_optimizer, seed_everything
+from src.train import choose_device, fit_model, make_optimizer, plot_curves, seed_everything
 
 # Список параметров для перебора (меняй под свои гипотезы)
 PARAM_GRID = {
-    "model.dropout": [0.0, 0.15, 0.3],
-    "train.weight_decay": [0.0001, 0.001],
     "train.optimizer": ["adamw"],
+    "train.lr": [0.0003, 0.0005],
+    "model.dropout": [0.0, 0.15, 0.25],
+    "train.weight_decay": [0.001],
 }
 
 
@@ -91,6 +93,7 @@ def main():
             best_overall_score = score
             best_overall_state = best_state
             best_overall_cfg = cfg
+            best_overall_history = history
 
         results.append({
             "run_id": run_id,
@@ -116,6 +119,7 @@ def main():
     df = pd.DataFrame(results).sort_values(by="best_val_micro_f1", ascending=False)
     Path("reports").mkdir(parents=True, exist_ok=True)
     df.to_csv("reports/tuning_results.csv", index=False)
+    plot_curves(best_overall_history, best_overall_cfg["output"]["curves"])
 
     print("\n=== ИТОГИ ЭКСПЕРИМЕНТОВ ===")
     print(df.to_string(index=False))

@@ -54,7 +54,7 @@ def main():
 
     y_true, y_pred = get_predictions(model, val_loader, device)
     print(f"val accuracy: {(y_true == y_pred).mean():.4f}")
-    print(f"val micro-F1: {f1_score(y_true, y_pred, average='micro'):.4f}  (совпадает с accuracy)")
+    print(f"val micro-F1: {f1_score(y_true, y_pred, average='micro'):.4f}")
     print(f"val macro-F1: {f1_score(y_true, y_pred, average='macro'):.4f}")
 
     fig_dir = Path(args.figures)
