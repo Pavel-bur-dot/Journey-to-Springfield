@@ -1,0 +1,30 @@
+# Конфиг с гиперпарамметрами
+name: e1_cnn_noaug
+seed: 42
+
+data:
+  val_size: 0.2        # доля данных на валидацию (стратифицированное разбиение)
+  img_size: 64         # все картинки приводятся к 96x96
+  augment: false        # аугментации (crop + flip + ColorJitter) только на train
+
+model:                 # параметры ConvClassifier
+  num_blocks: 4        # число блоков ConvBlock; каждый уменьшает картинку в 2 раза (stride=2)
+  base_channels: 64    # каналов в первом блоке
+  channel_multiplier: 2   # во сколько раз растёт число каналов с каждым блоком: 32 -> 64 -> 128 -> 256
+  head_sizes: [128]    # скрытые слои полносвязной головы
+  pool_size: 2         # AdaptiveAvgPool2d перед головой
+  stride: 2
+  batch_norm: true
+  dropout: 0.0         # Dropout2d внутри блоков
+
+train:
+  epochs: 16
+  batch_size: 128
+  optimizer: adam      # adam, adamw, sgd или nesterov
+  lr: 0.001
+  weight_decay: 0.0001
+
+output:
+  weights: models/without_augment.pt
+  history: reports/history_without_augment.json
+  curves: reports/figures/curves_without_augment.png

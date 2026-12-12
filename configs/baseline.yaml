@@ -5,7 +5,7 @@ seed: 42
 data:
   val_size: 0.2        # доля данных на валидацию (стратифицированное разбиение)
   img_size: 64         # все картинки приводятся к 96x96
-  augment: false        # аугментации (crop + flip + ColorJitter) только на train
+  augment: true        # аугментации (crop + flip + ColorJitter) только на train
 
 model:                 # параметры ConvClassifier
   num_blocks: 4        # число блоков ConvBlock; каждый уменьшает картинку в 2 раза (stride=2)
@@ -25,6 +25,6 @@ train:
   weight_decay: 0.0001
 
 output:
-  weights: models/final.pt
-  history: reports/history_final.json
-  curves: reports/figures/curves_final.png
+  weights: models/baseline.pt
+  history: reports/history_baseline.json
+  curves: reports/figures/curves_baseline.png

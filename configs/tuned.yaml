@@ -1,0 +1,26 @@
+name: e1_cnn_noaug
+seed: 42
+data:
+  val_size: 0.2
+  img_size: 64
+  augment: true
+model:
+  num_blocks: 4
+  base_channels: 64
+  channel_multiplier: 2
+  head_sizes:
+  - 128
+  pool_size: 2
+  stride: 2
+  batch_norm: true
+  dropout: 0.15
+train:
+  epochs: 16
+  batch_size: 128
+  optimizer: adamw
+  lr: 0.0005
+  weight_decay: 0.001
+output:
+  weights: models/tuned.pt
+  history: reports/history_tuned.json
+  curves: reports/figures/curves_tuned.png

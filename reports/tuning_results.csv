@@ -1,0 +1,7 @@
+run_id,best_val_micro_f1,best_epoch,time_min,train.optimizer,train.lr,model.dropout,train.weight_decay
+5,0.909,15,6.05,adamw,0.0005,0.15,0.001
+4,0.9054,14,5.24,adamw,0.0005,0.0,0.001
+2,0.8999,15,5.15,adamw,0.0003,0.15,0.001
+6,0.8949,15,6.17,adamw,0.0005,0.25,0.001
+1,0.8947,15,5.05,adamw,0.0003,0.0,0.001
+3,0.8909,15,5.16,adamw,0.0003,0.25,0.001
